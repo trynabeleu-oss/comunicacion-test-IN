@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz: How Do You Communicate in a Relationship? — Happy Together</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --night: #0e0c16;
+    --ink: #1c1828;
+    --bg: #f5f3f0;
+    --muted: #8a8598;
+    --border: #e2dde8;
+    --pink: #c94f78;
+    --pink-light: #fce8ef;
+    --pink-mid: #f0a8bf;
+    --teal: #0e7a65;
+    --amber: #a05a14;
+    --violet: #5646b4;
+    --red: #b03535;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 1.5rem 1rem 4rem;
+    color: var(--ink);
+  }
+
+  .wrap { max-width: 660px; margin: 0 auto; }
+
+  /* ─── COVER ─── */
+  .cover {
+    background: var(--night);
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cover-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .b1 { width: 400px; height: 400px; background: #c94f78; top: -120px; right: -100px; }
+  .b2 { width: 260px; height: 260px; background: #5646b4; bottom: -80px; left: -60px; }
+  .b3 { width: 120px; height: 120px; background: #0e7a65; top: 45%; left: 5%; }
+
+  .grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .cover-inner {
+    position: relative;
+    z-index: 2;
+    padding: 3.5rem 2rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 2rem;
+  }
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: var(--pink);
+    border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-icon svg { width: 22px; height: 22px; }
+  .brand-name { font-size: 14px; font-weight: 600; color: #fff; }
+  .brand-dot { color: rgba(255,255,255,0.3); }
+  .brand-sub { font-size: 14px; color: rgba(255,255,255,0.4); }
+
+  .cover-badge {
+    display: inline-block;
+    border: 1px solid rgba(201,79,120,0.45);
+    background: rgba(201,79,120,0.15);
+    color: #f4b8cf;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 30px;
+    margin-bottom: 1.25rem;
+  }
+
+  .cover-title {
+    font-family: 'Lora', serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: #f0a8bf;
+  }
+
+  .cover-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.52);
+    line-height: 1.8;
+    max-width: 380px;
+    margin: 0 auto 2rem;
+  }
+
+  .cover-pills {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .cpill {
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+  .cpill strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+  .btn-start {
+    background: var(--pink);
+    color: #fff;
+    border: none;
+    padding: 15px 42px;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn-start:hover { background: #a93a62; transform: translateY(-1px); }
+
+  .cover-foot {
+    margin-top: 1.5rem;
+    font-size: 11px;
+    color: rgba(255,255,255,0.22);
+  }
+
+  /* ─── TEST ─── */
+  .test-body { padding-top: 1.25rem; }
+
+  .test-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+  .mini-brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mini-icon {
+    width: 28px; height: 28px;
+    background: var(--pink);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .mini-icon svg { width: 16px; height: 16px; }
+  .mini-name { font-size: 12px; font-weight: 600; color: var(--pink); }
+  .mini-sep { color: var(--border); }
+  .mini-sub { font-size: 12px; color: var(--muted); }
+
+  .prog-area { margin-bottom: 1.5rem; }
+  .prog-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 4px;
+    background: var(--pink);
+    border-radius: 4px;
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+  }
+  .prog-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .q-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.75rem 1.5rem;
+    margin-bottom: 1rem;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+  }
+
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .opt:last-child { margin-bottom: 0; }
+  .opt:hover { border-color: var(--pink); background: var(--pink-light); }
+  .opt.sel { border-color: var(--pink); background: var(--pink-light); }
+  .opt.sel .opt-ltr {
+    background: var(--pink);
+    color: #fff;
+    border-color: var(--pink);
+  }
+
+  .opt-ltr {
+    min-width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+  .opt-txt {
+    font-size: 14px;
+    color: #2a2240;
+    line-height: 1.6;
+    padding-top: 2px;
+  }
+
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+  .btn-nav {
+    padding: 12px 26px;
+    border-radius: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #444;
+  }
+  .btn-nav:hover:not(:disabled) { background: #f0edf5; }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+  .btn-main {
+    background: var(--pink);
+    color: #fff;
+    border-color: var(--pink);
+    flex: 1;
+    max-width: 220px;
+    text-align: center;
+  }
+  .btn-main:hover:not(:disabled) { background: #a93a62; border-color: #a93a62; }
+
+  /* ─── RESULTS ─── */
+  .res-hero {
+    background: var(--night);
+    border-radius: 20px;
+    padding: 2.5rem 1.75rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .res-hero-art { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .res-hero-art .bubble { opacity: 0.07; }
+  .res-hero-inner { position: relative; z-index: 2; }
+
+  .res-from { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .res-icon-ring {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 34px;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .res-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.4); letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 6px; }
+  .res-name {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .res-tagline { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  .scores { margin: 1.5rem 0; }
+  .sc-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    border-radius: 11px;
+    background: #f5f3f0;
+    margin-bottom: 6px;
+  }
+  .sc-row.top { background: var(--pink-light); border: 1px solid var(--pink-mid); }
+  .sc-lbl { font-size: 12px; font-weight: 600; color: var(--ink); width: 190px; flex-shrink: 0; }
+  .sc-track { flex: 1; background: var(--border); border-radius: 4px; height: 5px; }
+  .sc-fill { height: 5px; border-radius: 4px; background: var(--pink-mid); }
+  .sc-row.top .sc-fill { background: var(--pink); }
+  .sc-val { font-size: 11px; font-weight: 600; color: var(--muted); width: 20px; text-align: right; }
+
+  .r-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .r-card-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 6px;
+  }
+  .r-card-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .r-card-title {
+    font-family: 'Lora', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .r-badge {
+    display: inline-block;
+    font-size: 10px; font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    margin-left: 54px;
+    letter-spacing: 0.04em;
+  }
+  .r-badge-main { background: var(--pink-light); color: #7a2040; }
+  .r-badge-sec { background: #f5f3f0; color: #666; }
+
+  .r-card p {
+    font-size: 13.5px;
+    color: #4a3a5a;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+  .r-card p:last-child { margin-bottom: 0; }
+  .r-card strong { font-weight: 700; color: var(--ink); }
+  .r-div { height: 1px; background: var(--border); margin: 12px 0; }
+
+  .tip-row {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+  }
+  .tip-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+  .tip-txt { font-size: 13px; color: #4a3a5a; line-height: 1.65; }
+
+  .tie-box {
+    background: var(--pink-light);
+    border: 1px solid var(--pink-mid);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .tie-box p { font-size: 13.5px; color: #72243E; line-height: 1.75; }
+  .tie-box strong { color: #4B1528; }
+
+  .reflection {
+    background: var(--night);
+    border-radius: 18px;
+    padding: 2rem 1.75rem;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .refl-art { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .refl-art .bubble { opacity: 0.05; }
+  .refl-inner { position: relative; z-index: 2; }
+  .refl-eyebrow { font-size: 10px; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+  .refl-quote {
+    font-family: 'Lora', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.85;
+  }
+  .refl-credit { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 14px; }
+
+  .res-footer { text-align: center; padding: 1rem 0 2rem; }
+  .res-footer p { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
+  .btn-restart {
+    padding: 13px 32px;
+    border-radius: 11px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid var(--pink);
+    background: transparent;
+    color: var(--pink);
+    transition: all 0.15s;
+  }
+  .btn-restart:hover { background: var(--pink-light); }
+
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <div id="cover">
+    <div class="cover">
+      <div class="cover-art">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+        <div class="grid-lines"></div>
+      </div>
+      <div class="cover-inner">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 26 26" fill="none"><path d="M13 22s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#fff"/></svg>
+          </div>
+          <span class="brand-name">Happy Together</span>
+          <span class="brand-dot">·</span>
+          <span class="brand-sub">School of Love</span>
+        </div>
+
+        <div class="cover-badge">Communication Quiz</div>
+
+        <div class="cover-title">How do you communicate<br><em>in a relationship?</em></div>
+
+        <div class="cover-desc">
+          16 real-life situations to understand your communication style. No right or wrong answers. Just self-awareness.
+        </div>
+
+        <div class="cover-pills">
+          <div class="cpill"><strong>16</strong> situations</div>
+          <div class="cpill"><strong>5</strong> styles</div>
+          <div class="cpill"><strong>~6</strong> minutes</div>
+        </div>
+
+        <button class="btn-start" onclick="startTest()">Start quiz</button>
+        <div class="cover-foot">Assertive · Passive · Aggressive · Passive-aggressive · Avoidant</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="test" class="test-body hidden">
+    <div class="test-header">
+      <div class="mini-brand">
+        <div class="mini-icon">
+          <svg viewBox="0 0 26 26" fill="none"><path d="M13 22s-9-5.5-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5.5-9 11-9 11z" fill="#fff"/></svg>
+        </div>
+        <span class="mini-name">Happy Together</span>
+        <span class="mini-sep">·</span>
+        <span class="mini-sub">School of Love</span>
+      </div>
+    </div>
+
+    <div class="prog-area">
+      <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+      <div class="prog-meta">
+        <span id="prog-lbl">Question 1 of 16</span>
+        <span id="prog-pct">0%</span>
+      </div>
+    </div>
+
+    <div id="q-container"></div>
+
+    <div class="nav">
+      <button class="btn-nav" id="btn-prev" onclick="prevQ()" disabled>← Previous</button>
+      <button class="btn-nav btn-main" id="btn-next" onclick="nextQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results" class="hidden"></div>
+
+</div>
+
+<script>
+var QS = [
+  {
+    t: "You need to tell your partner something important — something that bothered you. What do you do?",
+    o: [
+      { l: 'AS', t: "I bring it up directly, at a good moment, telling them how I felt without attacking them." },
+      { l: 'PA', t: "I wait for them to notice on their own. I don't want to start a problem." },
+      { l: 'AG', t: "I say it loud and clear. If I don't say it that way, they won't take it seriously." },
+      { l: 'PAG', t: "I say nothing but change my attitude. I want them to feel it without me having to explain." },
+      { l: 'EV', t: "I let it go. They'll forget about it anyway. It's not worth opening that conversation." }
+    ]
+  },
+  {
+    t: "Your partner makes a decision that affects you without consulting you first. What's your first reaction?",
+    o: [
+      { l: 'AG', t: "I get upset and let them know right away. I don't think it's fair and I say so." },
+      { l: 'AS', t: "I ask why they decided alone and explain how it affected me." },
+      { l: 'EV', t: "I hold in the anger. It's done. I can't change what already happened." },
+      { l: 'PA', t: "I say it's fine, even though it really bothers me." },
+      { l: 'PAG', t: "I say nothing but then don't cooperate with that decision." }
+    ]
+  },
+  {
+    t: "Your partner criticizes you in front of other people. How do you react?",
+    o: [
+      { l: 'PA', t: "I laugh it off or change the subject. I don't want to make a scene." },
+      { l: 'AG', t: "I respond on the spot. I don't care where we are." },
+      { l: 'AS', t: "I wait until we're alone and tell them that made me uncomfortable." },
+      { l: 'PAG', t: "I say nothing, but I'm cold toward them for the rest of the day." },
+      { l: 'EV', t: "I ignore it. I shut down. Then I act like nothing happened." }
+    ]
+  },
+  {
+    t: "You're having an argument and things are getting tense. What do you do?",
+    o: [
+      { l: 'EV', t: "I leave the room or ask for a break. I need to get out of there." },
+      { l: 'AS', t: "I try to lower the tone and actually listen to what the other person is saying." },
+      { l: 'AG', t: "I raise my voice if needed. I want to make sure my point gets across." },
+      { l: 'PA', t: "I start giving in even if I don't agree. Just to make it end faster." },
+      { l: 'PAG', t: "I go quiet but with a look that makes it clear I'm not okay." }
+    ]
+  },
+  {
+    t: "Your partner broke a promise. It's the third time it's happened. What do you do?",
+    o: [
+      { l: 'PAG', t: "I say nothing but stop doing things for them without explaining why." },
+      { l: 'PA', t: "I tell them it's okay but inside I keep accumulating the frustration." },
+      { l: 'AS', t: "I bring it up calmly but firmly. I tell them this is affecting me." },
+      { l: 'AG', t: "I explode. I've been patient long enough and I let them know." },
+      { l: 'EV', t: "I learn not to expect anything. I'd rather not depend on them." }
+    ]
+  },
+  {
+    t: "You need to ask your partner for something you know might bother them. How do you do it?",
+    o: [
+      { l: 'AS', t: "I ask directly, explaining why I need it." },
+      { l: 'EV', t: "I don't ask. I'd rather figure it out alone than create tension." },
+      { l: 'PA', t: "I go around it a thousand times and end up asking in a very indirect way." },
+      { l: 'AG', t: "I say it straight. If it bothers them, they can say so." },
+      { l: 'PAG', t: "I don't ask directly but I make comments until they figure it out." }
+    ]
+  },
+  {
+    t: "Your partner is on their phone while you're talking to them. How do you react?",
+    o: [
+      { l: 'AS', t: "I calmly ask them to put it down for a moment because I need their attention." },
+      { l: 'PA', t: "I keep talking even though I know they're not really listening." },
+      { l: 'EV', t: "I stop talking and go somewhere else. I don't feel like insisting." },
+      { l: 'AG', t: "I grab the phone or tell them sharply to pay attention." },
+      { l: 'PAG', t: "I end the conversation halfway and then act moody without saying why." }
+    ]
+  },
+  {
+    t: "Your partner says something that hurts you, even if it probably wasn't intentional. What do you do?",
+    o: [
+      { l: 'PAG', t: "I go quiet but stop being affectionate for the rest of the day." },
+      { l: 'EV', t: "I let it go. I don't want to seem sensitive or dramatic." },
+      { l: 'AS', t: "I tell them: 'what you said hurt me' and explain why." },
+      { l: 'PA', t: "I say I'm fine even though I'm not. I don't want them to feel bad." },
+      { l: 'AG', t: "I tell them right away that was out of line. I won't accept being spoken to like that." }
+    ]
+  },
+  {
+    t: "You need to make a decision together but you don't agree. How do you handle it?",
+    o: [
+      { l: 'PA', t: "I end up accepting what the other person wants just to avoid conflict." },
+      { l: 'AS', t: "I listen to their side, explain mine, and look for a solution that works for both." },
+      { l: 'AG', t: "I defend my position firmly. If I'm right, I'm right." },
+      { l: 'EV', t: "I say 'whatever you want' and then complain to someone else." },
+      { l: 'PAG', t: "I seem to agree but then do what I wanted anyway." }
+    ]
+  },
+  {
+    t: "Your partner is upset and speaks to you badly. What's your response?",
+    o: [
+      { l: 'AG', t: "I respond with the same tone. I'm not going to stay quiet while someone talks to me like that." },
+      { l: 'AS', t: "I tell them I understand they're upset, but they can't talk to me that way." },
+      { l: 'EV', t: "I leave. I don't want to be there while they're like that." },
+      { l: 'PA', t: "I put up with it. I'd rather not respond and let it pass." },
+      { l: 'PAG', t: "I say nothing but I remember it and bring it up later when it suits me." }
+    ]
+  },
+  {
+    t: "You've been uncomfortable about something in the relationship for a while. What do you do with that?",
+    o: [
+      { l: 'EV', t: "Nothing. I wait for it to fix itself or just become normal." },
+      { l: 'AS', t: "I find a calm moment to talk about it honestly." },
+      { l: 'PA', t: "I mention it so gently that the other person doesn't take it seriously." },
+      { l: 'AG', t: "One day I explode and everything comes out at once, mixed together." },
+      { l: 'PAG', t: "I don't talk about it but my attitude starts to change without me explaining why." }
+    ]
+  },
+  {
+    t: "Your partner asks how you're doing and you're actually not okay — because of something related to them. What do you do?",
+    o: [
+      { l: 'PA', t: "I say 'fine' even though it's not true. I don't want to complicate things." },
+      { l: 'AS', t: "I tell them I'm not totally okay and share what's going on with me." },
+      { l: 'PAG', t: "I say 'nothing' in a tone that makes it clear something is wrong." },
+      { l: 'EV', t: "I say I'm tired or it's work-related. I keep the relationship out of it." },
+      { l: 'AG', t: "I tell them directly what's bothering me, even if it's not the right moment." }
+    ]
+  },
+  {
+    t: "Your partner did something you really appreciated. How do you express it?",
+    o: [
+      { l: 'AS', t: "I tell them clearly: 'what you did was really good and I appreciate it'." },
+      { l: 'PA', t: "I think it was great but I don't say it. I don't know how to start that conversation." },
+      { l: 'AG', t: "Sometimes appreciation slips out, but it's not something I do regularly." },
+      { l: 'EV', t: "I expect them to know I liked it. I don't need to say it." },
+      { l: 'PAG', t: "I tell them, but immediately follow it with something that bothered me." }
+    ]
+  },
+  {
+    t: "You had a big argument. The next day, how do you approach it?",
+    o: [
+      { l: 'EV', t: "I act like nothing happened. Time heals everything." },
+      { l: 'AS', t: "I suggest revisiting the conversation with a calmer head to close it properly." },
+      { l: 'PA', t: "I wait for them to make the first move. I'm not going to be the one to start." },
+      { l: 'AG', t: "I might still be worked up and go back to arguing if the issue wasn't resolved." },
+      { l: 'PAG', t: "I act fine on the surface but keep my distance. I want them to feel it." }
+    ]
+  },
+  {
+    t: "Your partner asks you to do something you don't want to do. How do you respond?",
+    o: [
+      { l: 'PA', t: "I say yes even if I don't want to. I can't bring myself to say no." },
+      { l: 'AS', t: "I say no, explain why, and offer an alternative if I can." },
+      { l: 'AG', t: "I say no directly, sometimes more harshly than necessary." },
+      { l: 'PAG', t: "I say yes but then forget about it or do it poorly." },
+      { l: 'EV', t: "I make excuses. It's easier for me to invent a reason than to say 'I don't want to'." }
+    ]
+  },
+  {
+    t: "You've been avoiding a conflict for a while. What do you feel is happening inside you?",
+    o: [
+      { l: 'PAG', t: "I block it but it comes out in other ways: sarcasm, distance, small acts of revenge." },
+      { l: 'EV', t: "I learn to live with it. I adapt even when it's not okay." },
+      { l: 'PA', t: "I accumulate. I say nothing but every new thing that happens adds to the weight." },
+      { l: 'AS', t: "It makes me very uncomfortable. I need conflicts to be resolved, not postponed." },
+      { l: 'AG', t: "The tension builds until it eventually explodes on its own." }
+    ]
+  }
+];
+
+var RES = {
+  AS: {
+    name: "Assertive Communication",
+    icon: "🗣️",
+    color: "#0e7a65",
+    bg: "#e6f7f3",
+    desc: "You say what you think and feel, without attacking or shutting down. It's not that you don't have conflicts — it's that you face them head-on, with respect, looking for both people to come out okay.",
+    enRel: "You're the person who starts difficult conversations when needed. You ask your partner for what you need. You set limits without guilt. You listen to understand, not just to respond.",
+    error: "The risk is assuming everyone communicates the way you do. If your partner has a different style, you may get frustrated or feel they're not putting in the same effort. Assertiveness requires patience with those who haven't learned it yet.",
+    tip: "Keep being honest, but work on tolerating slower processes. Not everyone learned to communicate this way. Your clarity can teach by example — not by demanding."
+  },
+  PA: {
+    name: "Passive Communication",
+    icon: "🤐",
+    color: "#5646b4",
+    bg: "#eeedfb",
+    desc: "You prefer not to create conflict. You say everything's fine when it isn't. You give in more than you want to. It's not that you don't have opinions — it's that you learned that expressing them can cost you.",
+    enRel: "You accumulate things you don't say. You wait for the other person to figure out or notice what's happening with you. Sometimes you explode without warning because you've hit your limit. Or you resign yourself and stop asking.",
+    error: "The other person can't read your mind. If you don't say what you need, resentment grows and the relationship empties out. Staying quiet isn't harmony — it's tension in disguise.",
+    tip: "Start small. Practice saying what you think in low-risk situations. Passivity was built over time — it can also be unlearned little by little."
+  },
+  AG: {
+    name: "Aggressive Communication",
+    icon: "⚡",
+    color: "#b03535",
+    bg: "#fceaea",
+    desc: "You say what you think, but sometimes the how hurts more than the what. You have no problem expressing yourself — the problem is that your way of doing it can shut doors before the conversation even starts.",
+    enRel: "You impose your point of view more than share it. When you're upset, everything can come out at once. The intensity with which you feel things translates into the tone in which you say them.",
+    error: "Aggressiveness creates defensiveness in the other person. The louder you speak, the more they shut down. The conversation ends up being a battle nobody wins.",
+    tip: "Before speaking when you're very activated, give yourself 10 minutes. What you want to say may be completely valid — but the moment and the tone define whether they hear you or just react to you."
+  },
+  PAG: {
+    name: "Passive-Aggressive Communication",
+    icon: "🔇",
+    color: "#a05a14",
+    bg: "#fef4e6",
+    desc: "You don't attack and you don't go completely silent either. You send signals. Cold silence, sarcasm, distance without explanation. It's a way of expressing what you feel without taking responsibility for expressing it.",
+    enRel: "Your partner feels something is wrong but doesn't know exactly what. Conversations never get to the bottom because the discomfort is communicated indirectly. A lot gets said without being said.",
+    error: "The other person ends up confused, frustrated, or defensive — without understanding what they did wrong. The problem isn't resolved, it gets delayed and grows. The relationship becomes tense and hard to navigate.",
+    tip: "The root of passive-aggression is usually the fear that expressing yourself directly will have consequences. Identify what you're afraid to say, and start saying it with words."
+  },
+  EV: {
+    name: "Avoidant Communication",
+    icon: "🚪",
+    color: "#374151",
+    bg: "#f3f4f6",
+    desc: "When there's tension, you disappear. Physically, emotionally, or both. It's not cowardice — it's a mechanism you learned to protect yourself from something that was once too much.",
+    enRel: "Conflicts don't get resolved, they get avoided until they cool down or pile up. Your partner may feel there are things they can't talk to you about. Sometimes you'd rather lose the relationship than have that conversation.",
+    error: "What isn't talked about doesn't disappear. It becomes distance, assumptions, a relationship where two people coexist without truly connecting.",
+    tip: "The first step isn't having the difficult conversation — it's understanding why you avoid it. What do you expect will happen if you have it? Working through that, ideally with professional support, changes everything."
+  }
+};
+
+var LNAMES = {
+  AS: "Assertive Communication",
+  PA: "Passive Communication",
+  AG: "Aggressive Communication",
+  PAG: "Passive-Aggressive Communication",
+  EV: "Avoidant Communication"
+};
+
+var cur = 0, ans = new Array(16).fill(null);
+var TOTAL = 16;
+
+function startTest() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('test').classList.remove('hidden');
+  renderQ();
+}
+
+function renderQ() {
+  var q = QS[cur];
+  var pct = Math.round((cur / TOTAL) * 100);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('prog-lbl').textContent = 'Question ' + (cur + 1) + ' of ' + TOTAL;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('btn-prev').disabled = cur === 0;
+  document.getElementById('btn-next').disabled = ans[cur] === null;
+  document.getElementById('btn-next').textContent = cur === TOTAL - 1 ? 'See my result →' : 'Next →';
+
+  var ltrs = ['A', 'B', 'C', 'D', 'E'];
+  var h = '<div class="q-card"><div class="q-num">Situation ' + (cur + 1) + '</div>';
+  h += '<div class="q-text">' + q.t + '</div>';
+  q.o.forEach(function(o, i) {
+    h += '<div class="opt' + (ans[cur] === i ? ' sel' : '') + '" onclick="pick(' + i + ')">';
+    h += '<div class="opt-ltr">' + ltrs[i] + '</div>';
+    h += '<div class="opt-txt">' + o.t + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+  document.getElementById('q-container').innerHTML = h;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function pick(i) { ans[cur] = i; renderQ(); }
+function prevQ() { if (cur > 0) { cur--; renderQ(); } }
+function nextQ() {
+  if (ans[cur] === null) return;
+  if (cur < TOTAL - 1) { cur++; renderQ(); }
+  else showResult();
+}
+
+function showResult() {
+  var sc = { AS: 0, PA: 0, AG: 0, PAG: 0, EV: 0 };
+  QS.forEach(function(q, qi) {
+    if (ans[qi] !== null) sc[q.o[ans[qi]].l]++;
+  });
+
+  var order = ['AS', 'PA', 'AG', 'PAG', 'EV'];
+  var sorted = order.slice().sort(function(a, b) { return sc[b] - sc[a]; });
+  var top = sorted[0];
+  var maxS = sc[top];
+  var tied = sorted.filter(function(l) { return sc[l] === maxS; });
+  var r = RES[top];
+
+  document.getElementById('test').classList.add('hidden');
+  var rs = document.getElementById('results');
+  rs.classList.remove('hidden');
+
+  var h = '';
+
+  h += '<div class="res-hero">';
+  h += '<div class="res-hero-art"><div class="bubble b1"></div><div class="bubble b2"></div></div>';
+  h += '<div class="res-hero-inner">';
+  h += '<div class="res-from">Happy Together · School of Love</div>';
+  h += '<div class="res-icon-ring" style="background:' + r.color + '22">' + r.icon + '</div>';
+  h += '<div class="res-label">Your communication style</div>';
+  h += '<div class="res-name" style="color:' + r.color + '">' + r.name + '</div>';
+  h += '<div class="res-tagline">This is how you learned to speak, stay silent, or react in a relationship.</div>';
+  h += '</div></div>';
+
+  h += '<div class="scores">';
+  sorted.forEach(function(l) {
+    var pct = Math.round((sc[l] / TOTAL) * 100);
+    h += '<div class="sc-row' + (l === top ? ' top' : '') + '">';
+    h += '<div class="sc-lbl">' + LNAMES[l] + '</div>';
+    h += '<div class="sc-track"><div class="sc-fill" style="width:' + pct + '%"></div></div>';
+    h += '<div class="sc-val">' + sc[l] + '</div>';
+    h += '</div>';
+  });
+  h += '</div>';
+
+  if (tied.length > 1) {
+    h += '<div class="tie-box"><p>You have a tie between <strong>' + tied.map(function(l) { return LNAMES[l]; }).join(' and ') + '</strong>. That means you use both styles depending on the context or your emotional state. Neither cancels the other — both are part of how you communicate today.</p></div>';
+  }
+
+  h += '<div class="r-card">';
+  h += '<div class="r-card-head">';
+  h += '<div class="r-card-icon" style="background:' + r.bg + '">' + r.icon + '</div>';
+  h += '<div class="r-card-title">' + r.name + '</div>';
+  h += '</div>';
+  h += '<div class="r-badge r-badge-main">Your primary style</div>';
+  h += '<p>' + r.desc + '</p>';
+  h += '<div class="r-div"></div>';
+  h += '<p><strong>How it shows up in your relationship:</strong> ' + r.enRel + '</p>';
+  h += '<div class="r-div"></div>';
+  h += '<div class="tip-row"><div class="tip-dot"></div><div class="tip-txt"><strong>Common mistake:</strong> ' + r.error + '</div></div>';
+  h += '<div class="tip-row"><div class="tip-dot"></div><div class="tip-txt"><strong>What to work on:</strong> ' + r.tip + '</div></div>';
+  h += '</div>';
+
+  if (sorted.length > 1 && sc[sorted[1]] > 0 && sorted[1] !== top) {
+    var r2 = RES[sorted[1]];
+    h += '<div class="r-card">';
+    h += '<div class="r-card-head">';
+    h += '<div class="r-card-icon" style="background:' + r2.bg + '">' + r2.icon + '</div>';
+    h += '<div class="r-card-title">' + r2.name + '</div>';
+    h += '</div>';
+    h += '<div class="r-badge r-badge-sec">Your secondary style</div>';
+    h += '<p>' + r2.desc + '</p>';
+    h += '<div class="r-div"></div>';
+    h += '<div class="tip-row"><div class="tip-dot"></div><div class="tip-txt"><strong>What to work on:</strong> ' + r2.tip + '</div></div>';
+    h += '</div>';
+  }
+
+  h += '<div class="reflection">';
+  h += '<div class="refl-art"><div class="bubble b1"></div></div>';
+  h += '<div class="refl-inner">';
+  h += '<div class="refl-eyebrow">To close</div>';
+  h += '<div class="refl-quote">"The way you communicate directly impacts how people understand you, how you connect, and how deep your relationships become. And learning to do it better can change everything."</div>';
+  h += '<div class="refl-credit">— Happy Together · School of Love</div>';
+  h += '</div></div>';
+
+  h += '<div class="res-footer">';
+  h += '<p>Share this quiz with your partner and compare your styles</p>';
+  h += '<button class="btn-restart" onclick="restartAll()">Take the quiz again</button>';
+  h += '</div>';
+
+  rs.innerHTML = h;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartAll() {
+  cur = 0;
+  ans = new Array(TOTAL).fill(null);
+  document.getElementById('results').classList.add('hidden');
+  document.getElementById('test').classList.add('hidden');
+  document.getElementById('cover').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
